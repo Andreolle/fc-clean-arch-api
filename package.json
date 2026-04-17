@@ -31,5 +31,10 @@
     "sqlite3": "^5.0.2",
     "uuid": "^8.3.2",
     "yup": "^0.32.11"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sqlite3"
+    ]
   }
 }

@@ -58,6 +58,61 @@ npx jest src/usecase/product/update/ --no-coverage
 | List | Listagem de todos os produtos | `list.product.unit.spec.ts` | `list.product.integration.spec.ts` |
 | Update | Atualização dos dados de um produto | `update.product.unit.spec.ts` | `update.product.integration.spec.ts` |
 
+## API REST — Testes E2E de Product
+
+Arquivo: `src/infrastructure/api/__tests__/product.e2e.spec.ts`
+
+### Endpoints
+
+| Método | Rota      | Descrição              |
+|--------|-----------|------------------------|
+| POST   | /product  | Cria um produto        |
+| GET    | /product  | Lista todos os produtos |
+
+### POST /product
+
+**Body:**
+```json
+{ "name": "Product 1", "price": 100, "type": "a" }
+```
+
+- `type: "a"` — preço armazenado como enviado
+- `type: "b"` — preço é dobrado
+
+**Resposta `200`:**
+```json
+{ "id": "uuid", "name": "Product 1", "price": 100 }
+```
+
+**Resposta `500`:** campos inválidos ou ausentes (name, price, type)
+
+### GET /product
+
+**Resposta `200`:**
+```json
+[
+  { "id": "uuid", "name": "Product 1", "price": 100 },
+  { "id": "uuid", "name": "Product 2", "price": 600 }
+]
+```
+
+### Casos de teste E2E
+
+| Teste | Descrição |
+|-------|-----------|
+| should create a product | POST tipo `a`, preço sem alteração |
+| should create a product-b | POST tipo `b`, preço dobrado |
+| should not create a product | POST sem price/type, espera 500 |
+| should not create a product with invalid type | POST com tipo desconhecido, espera 500 |
+| should not create a product with invalid price | POST com preço negativo, espera 500 |
+| should list all products | Cria 2 produtos, GET retorna array com 2 itens |
+
+### Rodando os testes E2E
+
+```bash
+npx jest src/infrastructure/api/__tests__/product.e2e.spec.ts --no-coverage
+```
+
 ## Estrutura do projeto
 
 ```
